@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>display property</title>
+    
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .box{
+            background-color: white;
+            border: 2px solid black;
+            padding: 10px;
+            box-sizing: border-box;
+            box-shadow: 13px 13px 13px 7px #888888;
+            
+        }
+        .box1{
+            background-color: rgb(57, 104, 146);
+            border: 2px solid black;
+            display: inline-block;
+            margin: 5px;
+            
+            
+        }
+        .box2{
+            background-color: aliceblue;
+            border: 2px solid black;
+            display: inline-block;
+            margin: 5px;
+             
+        }
+        .box3{
+            background-color: rgb(39, 123, 196);
+            border: 2px solid black;
+            display: inline-block;
+            margin: 5px;
+        }
+        .sp > h1{
+            background-color: rgb(36, 101, 158);
+            border: 2px solid black;
+            margin-top: 20px;
+        }
+        .sp1{
+            background-color: aquamarine;
+            border: 2px solid black;
+            display: block;
+            margin-top: 5px;
+        }
+        nav{
+            background-color: rgba(43, 143, 113, 0.735);
+            border: 2px solid black;
+
+        }
+        nav ul li{
+            list-style: none;
+            display: inline;
+            padding: 10px;
+        }
+    
+    </style>
+  </head>
+  <body>
+    <header>
+        <nav>
+            <ul>
+                <li>Home</li>
+                <li>About</li>
+                <li>Manu</li>
+                <li>profile</li>
+            </ul>
+        </nav>
+    </header>
+    <div class="box">
+      <div class="box1">
+        <h1>box one</h1>
+      </div>
+      <div class="box2">
+        <h1>box two</h1>
+      </div>
+      <div class="box3">
+        <h1>box three</h1>
+      </div>
+    </div>
+    <span class="sp">
+        <h1>this is span an inline element</h1>
+    </span>
+    <span class="sp1">This is the span</span>
+  </body>
+</html>

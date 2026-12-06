@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms - student survey form</title>
+</head>
+<body>
+    <h1>Student survey form</h1>
+     <form action="Post">
+        <div>
+            <label for="username">Enter your name</label>
+            <input type="text" id="username" name="name" placeholder="enter name" required>
+        </div>
+        <div>
+            <label for="school">Enter your school name</label>
+            <input type="text" id="school" name="schoolName" placeholder="enter school name">
+        </div>
+        <div>
+            <label for="age">Enter your age</label>
+            <input type="number" id="age" name="age" placeholder="enter your age">
+        </div>
+        <div>
+            <label>you gender</label>
+            
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male">male</label>
+            
+            <input type="radio" id = "female" name="gender" value="female">
+            <label for="female">female</label>
+        </div>
+        <div>
+            <label for="comment">write your suggetions</label>
+            <textarea id="comment" name="comment">your suggetions...</textarea>
+        </div>
+        <div>
+            <input type="checkbox" id="subssribe" name="condition">
+            <label for="subscribe">have you filled all info</label>
+        </div>
+        <div>
+            <label for="subject">choose your subject</label>
+            <select id="subject" name="subject">
+                <option value="pcm">pcm</option>
+                <option value="pcb">pcb</option>
+            </select>
+        </div>
+        <div>
+            <input type="submit" >
+        </div>
+     </form>
+</body>
+</html>

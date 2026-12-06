@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>css sizing units</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .pixel > h1{
+            text-align: center;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-decoration-color: rgb(8, 53, 58);
+
+        }
+        .pixel{
+            background-color: aqua;
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+        }
+        .pixel p{
+            text-transform: capitalize;
+            font-size: medium;
+            font-style: oblique;
+            line-height: 1.5;
+        }
+        .viewWidth > h1{
+            text-align: center;
+            text-decoration: underline;
+            text-decoration-color: rgb(29, 65, 67);
+            text-decoration-style: double;
+            text-decoration-thickness: 3px;
+        }
+        .viewWidth{
+            background-color:blanchedalmond;
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+            width: 95vw;
+            min-height: 80vh;
+        }
+        .viewHight h1{
+            text-align: center;
+        }
+        .viewHight{
+            background-color:blanchedalmond;
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+            width: 95vw;
+            min-height: 80vh;
+        }
+        .emUnit h1{
+            text-align: center;
+        }
+        .emUnit p{
+            background-color: bisque;
+            border: 2px solid black;
+            width: 80%;
+            font-size: 2em;
+            padding-bottom: 5px;
+        }
+        .emUnit{
+            background-color:blanchedalmond;
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 5px;
+            box-sizing: border-box;
+            width: 95vw;
+            min-height: 80vh; 
+        }
+    </style>
+</head>
+<body>
+    <div class="units">
+        <div class="pixel">
+            <h1>Pixel unit</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti mollitia corporis possimus! Tempora ducimus ipsam iste facilis, reiciendis qui modi quidem vel eum corrupti. Dolores voluptatibus vero cumque quo nisi!</p>
+        </div>
+        
+        <div class="viewWidth">
+            <h1>View width unit</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi quam deleniti et perferendis similique voluptatum ducimus eligendi sapiente fugiat accusantium. Reprehenderit dicta voluptatem facilis incidunt reiciendis dignissimos autem ad quos.</p>
+        </div>
+        <div class="viewHight">
+            <h1>View hight unit</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem, sit deserunt labore rerum sunt ducimus aliquam similique magni beatae, eos necessitatibus harum odio atque. In harum ut dolorem expedita voluptas?</p>
+        </div>
+        <div class="emUnit">
+            <h1>em uint multiplies it's perent size</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fugiat non odio eveniet itaque ipsam at, commodi reiciendis iste earum amet reprehenderit nemo eligendi fugit atque, corrupti saepe doloribus debitis ab.</p>
+        </div>
+        <div class="remUnit">
+            <h1>rem unit multiplies the root tag size like html or body etc</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Qui quaerat suscipit inventore non maxime voluptatem facere consequatur hic sit, eius pariatur dolor dolorum ducimus nesciunt tempore asperiores placeat possimus enim.</p>
+        </div>
+        
+        <div class="viewMinUnit">
+            <h1>view min unit uses minimum view length</h1>
+            <p>for mobile the view min length would be width and for desktop it would be hight</p>
+        </div>
+
+        <div class="viewMaxUnit">
+            <h1>view max unit uses maximum view length</h1>
+            <p>for mobile the view max length would be hight and for desktop it would be width</p>
+        </div>
+        <div class="persentageUnit">
+            <h1>persentage unit to inherit perent length in persent</h1>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quas illum accusantium, nobis mollitia odit facilis? Vitae, voluptatum? Quae modi iste eveniet? Tenetur nostrum optio aut enim quibusdam deleniti nobis sint?</p>
+        </div>
+    </div>
+</body>
+</html>

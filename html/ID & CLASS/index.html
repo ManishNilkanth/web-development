@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ID AND CLASS - id and class specification</title>
+    <link rel="stylesheet" href="style.css" />
+    firstheading
+</head>
+
+<body>
+    <div class="main">
+        <div id="mainheading">
+            <h1 id="firstheading">I will be a great full stack web developer</h1>
+            <p>
+                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Perferendis
+                nihil alias, eum aperiam a laudantium mollitia. Nulla, molestiae!
+                Soluta inventore maxime pariatur itaque facere eaque? Similique ea
+                culpa fugiat provident beatae corrupti quam aliquam.
+            </p>
+        </div>
+        <div class="image">
+            <h2 id="imageheading">here we can put all images</h2>
+            <img height="250" src="../screen.png" alt="learning screen" />
+        </div>
+        <div class="url">
+            <h2 id="urlheading">From here you can visit all websites</h2>
+            <a id="google" target="_blank" href="https://www.google.com">Google</a>
+            <a id="facebook" href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a id="instagram" href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a id="youtube" href="https://www.youtube.com" target="_blank">Youtube</a>
+        </div>
+
+        <div class="consentForm">
+            <div class="consentInfo">
+                <div id="consentMainInfo">
+                    <p aria-readonly="true">
+                        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolores
+                        minus odio necessitatibus officia, laborum labore et voluptates
+                        provident ipsam atque deserunt quia consequatur rerum ipsa.
+                        Assumenda vero facere sint maiores. Lorem, ipsum dolor sit amet
+                        consectetur adipisicing elit. Fuga obcaecati voluptatum, veniam
+                        illum iusto aperiam optio laboriosam, tenetur soluta sunt
+                        veritatis, vitae nobis voluptatibus! Architecto sunt voluptatibus
+                        magni quos sequi!
+                    </p>
+                </div>
+            </div>
+            <form action="Post">
+                <div id="username">
+                    <label for="username">Enter your name</label>
+                    <input type="text" name="username" placeholder="enter name" required />
+                </div>
+
+                <div id="age">
+                    <label for="age">Enter your age</label>
+                    <input type="number" name="age" placeholder="enter age" required />
+                </div>
+                <div id="work">
+                    <label for="work">choose your profession</label>
+                    <select name="work">
+                        <option value="Teacher">Teacher</option>
+                        <option value="Doctor">Doctor</option>
+                        <option value="Engineer">Engineer</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div id="consentAgreement">
+                    <label for="consentAgreement">Do you agree to be the part of this orgnization</label>
+                    <input type="checkbox" name="consentAgreement" value="yes" />
+                </div>
+                <div id="userComment">
+                    <label for="userComment">your suggentions</label>
+                    <textarea name="userComment" id="comment"></textarea>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

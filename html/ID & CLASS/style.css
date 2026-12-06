@@ -1,0 +1,64 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: rgb(119, 119, 183);
+}
+
+#mainheading{
+    color: rgb(204, 226, 208);
+    
+    #firstheading{
+        font-style: italic;
+        color: rgb(212, 242, 130);
+    }
+    p{
+        font-style: italic;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+}
+
+.image{
+    background-color: rgb(104, 90, 90);
+    #imageheading{
+        color: rgb(90, 219, 178);
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    }
+    img{
+        height: 300px;
+        width: 500px;
+        border-radius: 10%;
+    }
+}
+
+.url
+{
+    background-color: rgb(225, 166, 124);
+    #urlheading{
+        color: rgb(89, 79, 206);
+        font-size: x-large;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    #google{
+        color: rgb(227, 34, 179);
+        font-weight: 600;
+    }
+    #facebook{
+        color: green;
+    }
+    #instagram{
+        color: greenyellow;
+    }
+    #youtube{
+        color: red;
+    }
+}
+.consentForm{
+    background-color: rgb(173, 203, 143);
+    .consentInfo{
+        color: rgb(185, 35, 24);
+        p{
+            font-style: italic;
+            font-variant: small-caps;
+        }
+    }
+}
