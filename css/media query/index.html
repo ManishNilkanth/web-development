@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>media query</title>
+
+    <style>
+      :root {
+        --primary-color: black;
+        --secondary-color: green;
+        --defmargin: 5px;
+        --defpadding: 5px;
+        --defborder: 2px solid black;
+      }
+      body {
+        background-color: var(--secondary-color);
+      }
+      .box{
+        display: flex;
+        background-color: var(--primary-color);
+        margin: var(--defmargin);
+        padding: var(--defpadding);
+        border: var(--defborder);
+        width: 150px;
+        height: 150px;
+      }
+
+      @media only screen and (max-width: 344px)
+      {
+        body{
+            background-color: var(--primary-color);
+        }
+        .box{
+            background-color: blueviolet;
+        }
+      }
+
+      @media only screen and (min-width:344px) and (max-width:744px)
+      {
+        body{
+            background-color: beige;
+        }
+        .box{
+            background-color: aquamarine;
+        }
+      }
+      
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+  </body>
+</html>

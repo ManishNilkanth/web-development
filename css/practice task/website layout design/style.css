@@ -1,0 +1,50 @@
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+:root{
+    --primary-color: green;
+    --secondary-color: rgb(66, 128, 66);
+}
+
+.myPage{
+    background-color: antiquewhite;
+}
+
+nav{
+    background-color: orange;
+    border: 2px solid orangered;
+}
+nav > ul{
+    position: sticky;
+}
+nav > ul li{
+     
+
+}
+header{
+    position: sticky;
+}
+
+
+.mainComponent{
+
+}
+
+.leftComponent{
+
+    }
+    .rightComponent{
+
+    }
+    .about{
+
+    }
+    footer > p{
+
+    }
+    .aiLogo > img{
+         
+    }
