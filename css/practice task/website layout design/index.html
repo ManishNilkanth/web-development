@@ -1,41 +1,79 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>website layout</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Website Layout</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="myPage">
+
+    <div class="mainContainer">
+
+        <!-- Header -->
         <header>
-            <nav>
+            <nav aria-label="Main navigation">
                 <ul>
-                    <li><a href="#">home</a></li>
-                    <li><a href="#">about</a></li>
-                    <li><a href="#">contect</a></li>
-                    <li><a href="#">service</a></li>
+                    <li><a class="link" href="#">Home</a></li>
+                    <li><a class="link" href="#about">About</a></li>
+                    <li><a class="link" href="#">Contact</a></li>
+                    <li><a class="link" href="#">Profile</a></li>
                 </ul>
             </nav>
         </header>
-        <main>
-            <section class="mainComponent">
-                <section class="leftComponent"></section>
-                <section class="rightComponent"></section>
-            </section>
-            <article class="about">
-                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Odit, nam nulla, autem suscipit porro placeat expedita repudiandae veniam aliquid voluptatum, asperiores modi perspiciatis tempore ducimus labore minus nobis ex sequi!</p>
-            </article>
-        </main>
-        <footer>
-           <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Perspiciatis nemo, perferendis expedita excepturi accusamus veniam vel aut quia numquam sequi culpa, deserunt blanditiis. Ullam aliquid, et nostrum dolor amet distinctio!</p>
-        </footer>
-        <div class="aiLogo">
-            <img src="screen.png" alt="" />
-        </div>
-    </div>
-</body>
 
+        <!-- Main Content -->
+        <main>
+
+            <!-- Two Column Layout -->
+            <div class="sections">
+
+                <section class="leftContainer">
+                    <h2>Left Section</h2>
+                </section>
+
+                <section class="rightContainer">
+                    <h2>Right Section</h2>
+                </section>
+
+            </div>
+
+            <!-- About Section -->
+            <article class="about" id="about">
+
+                <h2>About Us</h2>
+
+                <p>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Eveniet, earum. A eos reiciendis veritatis ipsa quisquam
+                    perferendis id temporibus qui sunt quibusdam pariatur vero
+                    odit non, voluptates quam odio praesentium.
+
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Possimus veniam ab, dolore voluptate ex nulla
+                    necessitatibus consectetur deleniti esse debitis dicta
+                    nam eius harum dolores ratione.
+                </p>
+
+            </article>
+
+            <!-- Fixed AI Logo -->
+            <div class="aiLogo">
+                <img src="screen.png" alt="AI Assistant Logo">
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>All rights reserved &copy; 2026</p>
+        </footer>
+
+    </div>
+
+</body>
 </html>

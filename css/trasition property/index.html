@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trasition property</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      .main {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .box {
+        width: 200px;
+        height: 200px;
+        background-color: blue;
+        border: 2px solid black;
+        /* transition-property:background-color;
+            transition-duration: 2s;
+            transition-timing-function: ease-out;
+            transition-delay: 1ms; */
+
+        transition:
+          transform 1s ease-in-out,
+          background-color 1s ease-in-out;
+      }
+      .box:hover {
+        background-color: rgb(43, 226, 92);
+        transform: scale(1.3) rotate(180deg) translateX(80px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <div class="box"></div>
+    </div>
+  </body>
+</html>

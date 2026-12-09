@@ -1,50 +1,131 @@
 
-*{
-    margin: 0;
-    padding: 0;
-}
+        /* 1. Global CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-:root{
-    --primary-color: green;
-    --secondary-color: rgb(66, 128, 66);
-}
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
 
-.myPage{
-    background-color: antiquewhite;
-}
+        /* 2. Header and Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
 
-nav{
-    background-color: orange;
-    border: 2px solid orangered;
-}
-nav > ul{
-    position: sticky;
-}
-nav > ul li{
-     
+            background-color: aqua;
+            border-bottom: 2px solid aquamarine;
+        }
 
-}
-header{
-    position: sticky;
-}
+        nav {
+            padding: 15px 20px;
+        }
 
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
 
-.mainComponent{
+        .link {
+            text-decoration: none;
+            text-transform: capitalize;
+            color: black;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
 
-}
+        .link:hover {
+            color: blue;
+        }
 
-.leftComponent{
+        /* 3. Main Sections */
+        .sections {
+            display: flex;
+            gap: 40px;
+            padding: 30px 20px;
+        }
 
-    }
-    .rightComponent{
+        .leftContainer,
+        .rightContainer {
+            flex: 1;
+            min-height: 250px;
+            border: 2px solid black;
+            border-radius: 10px;
+        }
 
-    }
-    .about{
+        .leftContainer {
+            background-color: blue;
+        }
 
-    }
-    footer > p{
+        .rightContainer {
+            background-color: green;
+        }
 
-    }
-    .aiLogo > img{
-         
-    }
+        /* 4. About Section */
+        .about {
+            background-color: bisque;
+            border: 1px solid green;
+            border-radius: 15px;
+
+            margin: 20px;
+            padding: 25px;
+        }
+
+        .about h2 {
+            margin-bottom: 15px;
+        }
+
+        .about p {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        /* 5. Fixed AI Logo */
+        .aiLogo img {
+            width: 55px;
+            height: 55px;
+            object-fit: cover;
+
+            border: 2px solid black;
+            border-radius: 50%;
+
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 200;
+        }
+
+        /* 6. Footer */
+        footer {
+            background-color: aquamarine;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* 7. Responsive Design */
+        @media (max-width: 600px) {
+
+            .sections {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .about {
+                margin: 15px;
+                padding: 15px;
+            }
+        }
+ 
