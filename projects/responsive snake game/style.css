@@ -1,0 +1,308 @@
+
+/* =================================
+   1. GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-bg: #080808;
+    --secondary-bg: #1f1f1f;
+
+    --snake-color: #1d901d;
+    --food-color: orange;
+
+    --text-color: #f8f5f5;
+    --border-color: #373737;
+    --accent-color: blueviolet;
+
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+}
+
+
+/* =================================
+   2. MAIN CONTAINER
+================================= */
+
+.game-container {
+    width: min(95%, 650px);
+    min-height: 100vh;
+
+    margin: auto;
+    padding: 20px 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: var(--spacing-md);
+}
+
+.game-header {
+    width: 100%;
+    text-align: center;
+}
+
+.game-header h1 {
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* =================================
+   3. GAME INFORMATION
+================================= */
+
+.infos {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+
+    padding: 12px;
+
+    background-color: var(--secondary-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.info {
+    flex: 1;
+
+    padding: 8px 4px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.info h2 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.info span {
+    font-size: 20px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =================================
+   4. SPEED CONTROLLER
+================================= */
+
+.speed-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.speed-control label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.speed-control select {
+    padding: 8px 12px;
+
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+.speed-control select:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+
+/* =================================
+   5. GAME BOARD
+================================= */
+
+.board {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    display: grid;
+
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+
+    background-color: var(--secondary-bg);
+
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+
+    overflow: hidden;
+}
+
+.block {
+    background-color: var(--primary-bg);
+    border: 1px solid #242424;
+}
+
+.snake {
+    background-color: var(--snake-color);
+}
+
+.snake-head {
+    background-color: #8ee98e;
+}
+
+.food {
+    background-color: var(--food-color);
+    border-radius: 50%;
+}
+
+
+/* =================================
+   6. GAME OVERLAY
+================================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: rgb(0 0 0 / 65%);
+    backdrop-filter: blur(5px);
+
+    z-index: 10;
+}
+
+.overlay[hidden],
+.game-panel[hidden] {
+    display: none;
+}
+
+
+/* =================================
+   7. GAME PANELS
+================================= */
+
+.game-panel {
+    width: min(100%, 400px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 32px 20px;
+
+    background-color: var(--secondary-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.game-panel h2 {
+    font-size: 24px;
+}
+
+.game-panel p {
+    line-height: 1.5;
+}
+
+
+/* =================================
+   8. BUTTONS
+================================= */
+
+.btn {
+    padding: 12px 24px;
+
+    color: white;
+    background-color: var(--accent-color);
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background-color: #7028b5;
+}
+
+.btn:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+
+/* =================================
+   9. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 480px) {
+
+    .game-container {
+        width: 94%;
+    }
+
+    .game-header h1 {
+        font-size: 24px;
+    }
+
+    .infos {
+        padding: 6px;
+        gap: 5px;
+    }
+
+    .info {
+        padding: 8px 2px;
+    }
+
+    .info h2 {
+        font-size: 11px;
+    }
+
+    .info span {
+        font-size: 17px;
+    }
+
+    .game-panel h2 {
+        font-size: 20px;
+    }
+
+}

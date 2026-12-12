@@ -1,0 +1,129 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root{
+    --primary-bg-color : rgb(8, 8, 8);
+    --second-bg-color: rgb(31, 31, 31);
+    --snake-bg-color: rgb(29, 144, 29);
+    --food-bg-color: orange;
+    --primary-text-color : rgb(248, 245, 245);
+
+    /*spacing variables */
+    --space-xs: 2px;
+    --space-sm: 4px;
+    --space-m: 8px;
+    --space-lg: 16px;
+    --space-xl: 32px;
+    --space-2xl: 40px;
+    --space-3xl: 48px;
+
+    /* border size variables */
+    --border-space-2xs:0.5px;
+    --border-space-xs: 1px;
+    --border-space-sm: 2px;
+    --border-space-m: 4px;
+    --border-space-lg: 8px;
+    --border-space-xl: 16px;
+    --border-space-2xl: 32px;
+    --border-space-3xl: 42px;
+
+    --border-primary-color: rgb(37, 37, 37);
+}
+
+html,body{
+    width: 100%;
+    height: 100%;
+    background-color: var(--primary-bg-color);
+    color: var(--primary-text-color);
+}
+
+main{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-m);
+}
+
+section{
+    padding: var(--border-space-m);
+    border: var(--border-space-xs) solid var(--border-primary-color) ;
+    border-radius: var(--border-space-m);
+    width: 95%;
+    
+}
+
+.infos{
+    background-color: var(--second-bg-color);
+    display: flex;
+    justify-content: space-between;
+}
+
+.infos .info{
+    border: var(--border-space-xs) solid var(--border-primary-color) ;
+    border-radius: var(--border-space-m);
+}
+
+ 
+.board{
+    background-color: var(--second-bg-color);
+    flex-grow: 1;
+    margin-bottom: var(--space-lg);
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(30px,1fr));
+    grid-template-rows: repeat(auto-fill,minmax(30px,1fr));
+}
+
+.block{
+    background-color: var(--primary-bg-color);
+    border: var(--border-space-2xs) solid var(--border-primary-color);
+}
+
+.snake{
+    background-color: var(--snake-bg-color);
+}
+
+.food
+{
+    background-color: var(--food-bg-color);
+}
+
+.page{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+     
+}
+
+.start,.over{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    
+}
+.over{
+    display: none;
+}
+
+.btn{
+    background-color: blueviolet;
+  border: var(--border-space-xs) solid var(--border-primary-color) ;
+    border-radius: var(--border-space-m);
+    padding: var(--space-m);
+    transition: all 1s ease;
+}
+.btn:hover{
+    transform: scale(1.2);
+}
+.start-btn,.over{
+    font-size: large;
+}

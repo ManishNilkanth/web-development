@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DailyNews - Latest News</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="navbar">
+        <!-- Logo -->
+        <a href="#" class="logo"> <span>Daily</span>News </a>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">World</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Business</a></li>
+          <li><a href="#">Sports</a></li>
+        </ul>
+
+        <!-- Search Bar -->
+        <form class="search-bar" id="searchForm">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search news..."
+            autocomplete="off"
+          />
+          <button type="submit" id="searchBtn">Search</button>
+        </form>
+      </nav>
+    </header>
+ 
+    <div class="news-grid" id="newsGrid">
+
+    </div>
+ 
+    <template id="newsCardTemplate">
+      <article class="news-card">
+        <img class="news-image" src="" alt="News thumbnail" />
+
+        <div class="news-content">
+          <div class="news-meta">
+            <span class="news-source"></span>
+            <span class="news-date"></span>
+          </div>
+
+          <h3 class="news-title"></h3>
+
+          <p class="news-description"></p>
+
+          <div class="news-footer">
+            <span class="news-author"></span>
+
+            <a
+              class="news-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read More →
+            </a>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,9 +1,10 @@
 
 "use strict";
 
-/* =========================
+
+/* =================================
    1. DOM ELEMENTS
-========================= */
+================================= */
 
 const board = document.querySelector(".board");
 
@@ -12,32 +13,45 @@ const highScoreElement = document.querySelector("#high-score");
 const timeElement = document.querySelector("#time");
 
 const overlay = document.querySelector("#overlay");
+
 const startScreen = document.querySelector("#start-screen");
 const gameOverScreen = document.querySelector("#game-over-screen");
 
 const startButton = document.querySelector("#start-btn");
 const restartButton = document.querySelector("#restart-btn");
 
+const speedSelector = document.querySelector("#speed");
+
 const finalScoreElement = document.querySelector("#final-score");
 const finalTimeElement = document.querySelector("#final-time");
+const gameOverTitle = document.querySelector("#game-over-title");
 
 
-/* =========================
+/* =================================
    2. GAME CONFIGURATION
-========================= */
+================================= */
 
 const CONFIG = {
+
     rows: 20,
     columns: 20,
-    speed: 140,
+
     pointsPerFood: 10,
-    storageKey: "snakeGameHighScore"
+
+    storageKey: "snakeGameHighScore",
+
+    speeds: {
+        easy: 500,
+        medium: 30000,
+        hard: 150
+    }
+
 };
 
 
-/* =========================
+/* =================================
    3. GAME STATE
-========================= */
+================================= */
 
 let snake = [];
 let food = null;
@@ -51,6 +65,8 @@ let highScore = loadHighScore();
 let elapsedSeconds = 0;
 let startTime = 0;
 
+let currentSpeed = CONFIG.speeds.medium;
+
 let gameInterval = null;
 let timerInterval = null;
 
@@ -59,9 +75,9 @@ let isRunning = false;
 let cells = [];
 
 
-/* =========================
-   4. INITIALIZE BOARD
-========================= */
+/* =================================
+   4. CREATE GAME BOARD
+================================= */
 
 function createBoard() {
 
@@ -86,12 +102,13 @@ function createBoard() {
 
         cells.push(currentRow);
     }
+
 }
 
 
-/* =========================
+/* =================================
    5. LOCAL STORAGE
-========================= */
+================================= */
 
 function loadHighScore() {
 
@@ -107,10 +124,11 @@ function loadHighScore() {
 
     } catch (error) {
 
-        console.warn("Could not read high score:", error);
+        console.warn("Unable to load high score:", error);
 
         return 0;
     }
+
 }
 
 
@@ -125,14 +143,83 @@ function saveHighScore() {
 
     } catch (error) {
 
-        console.warn("Could not save high score:", error);
+        console.warn("Unable to save high score:", error);
     }
+
 }
 
 
-/* =========================
-   6. GAME RESET
-========================= */
+/* =================================
+   6. SCORE MANAGEMENT
+================================= */
+
+function updateScore() {
+
+    scoreElement.textContent = score;
+
+}
+
+
+function updateHighScore() {
+
+    if (score > highScore) {
+
+        highScore = score;
+
+        saveHighScore();
+    }
+
+    highScoreElement.textContent = highScore;
+
+}
+
+
+/* =================================
+   7. TIMER MANAGEMENT
+================================= */
+
+function formatTime(seconds) {
+
+    const minutes = Math.floor(seconds / 60);
+
+    const remainingSeconds = seconds % 60;
+
+    return (
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0")
+    );
+
+}
+
+
+function updateTimer() {
+
+    if (isRunning) {
+
+        elapsedSeconds = Math.floor(
+            (Date.now() - startTime) / 1000
+        );
+
+    }
+
+    timeElement.textContent = formatTime(elapsedSeconds);
+
+}
+
+
+function startTimer() {
+
+    startTime = Date.now();
+
+    timerInterval = setInterval(updateTimer, 250);
+
+}
+
+
+/* =================================
+   8. RESET GAME
+================================= */
 
 function resetGame() {
 
@@ -143,38 +230,47 @@ function resetGame() {
     timerInterval = null;
 
     score = 0;
+
     elapsedSeconds = 0;
 
     direction = "right";
     nextDirection = "right";
 
+    currentSpeed = CONFIG.speeds[speedSelector.value];
+
     const centerRow = Math.floor(CONFIG.rows / 2);
     const centerCol = Math.floor(CONFIG.columns / 2);
 
     snake = [
+
         { x: centerRow, y: centerCol },
+
         { x: centerRow, y: centerCol - 1 },
+
         { x: centerRow, y: centerCol - 2 }
+
     ];
 
     food = null;
 
     isRunning = false;
 
-    updateScore();
-    updateTimer();
-    updateHighScore();
-
     createBoard();
 
+    updateScore();
+    updateHighScore();
+    updateTimer();
+
     generateFood();
+
     render();
+
 }
 
 
-/* =========================
-   7. FOOD GENERATION
-========================= */
+/* =================================
+   9. FOOD GENERATION
+================================= */
 
 function generateFood() {
 
@@ -184,9 +280,11 @@ function generateFood() {
 
         for (let col = 0; col < CONFIG.columns; col++) {
 
-            const isOccupied = snake.some(
-                segment => segment.x === row && segment.y === col
-            );
+            const isOccupied = snake.some(segment => {
+
+                return segment.x === row && segment.y === col;
+
+            });
 
             if (!isOccupied) {
 
@@ -194,13 +292,21 @@ function generateFood() {
                     x: row,
                     y: col
                 });
+
             }
+
         }
+
     }
+
+    // Board is completely filled.
 
     if (emptyCells.length === 0) {
 
+        food = null;
+
         winGame();
+
         return;
     }
 
@@ -209,23 +315,30 @@ function generateFood() {
     );
 
     food = emptyCells[randomIndex];
+
 }
 
 
-/* =========================
-   8. RENDER GAME
-========================= */
+/* =================================
+   10. RENDER GAME
+================================= */
 
 function render() {
 
-    // Clear previous rendering.
+    // Clear old snake and food classes.
 
     for (let row = 0; row < CONFIG.rows; row++) {
 
         for (let col = 0; col < CONFIG.columns; col++) {
 
-            cells[row][col].classList.remove("snake", "food");
+            cells[row][col].classList.remove(
+                "snake",
+                "snake-head",
+                "food"
+            );
+
         }
+
     }
 
     // Render snake.
@@ -236,10 +349,12 @@ function render() {
 
         cell.classList.add("snake");
 
-        // Make the head visually distinguishable.
         if (index === 0) {
+
             cell.classList.add("snake-head");
+
         }
+
     });
 
     // Render food.
@@ -247,63 +362,90 @@ function render() {
     if (food) {
 
         cells[food.x][food.y].classList.add("food");
+
     }
+
 }
 
 
-/* =========================
-   9. SNAKE MOVEMENT
-========================= */
+/* =================================
+   11. MOVEMENT LOGIC
+================================= */
 
 function getNextHead() {
 
     const head = snake[0];
 
-    const movement = {
+    const movements = {
+
         up: { x: -1, y: 0 },
+
         down: { x: 1, y: 0 },
+
         left: { x: 0, y: -1 },
+
         right: { x: 0, y: 1 }
+
     };
 
-    const move = movement[nextDirection];
+    const movement = movements[nextDirection];
 
     return {
-        x: head.x + move.x,
-        y: head.y + move.y
+
+        x: head.x + movement.x,
+
+        y: head.y + movement.y
+
     };
+
 }
 
+
+/* =================================
+   12. COLLISION DETECTION
+================================= */
 
 function isWallCollision(head) {
 
     return (
+
         head.x < 0 ||
+
         head.x >= CONFIG.rows ||
+
         head.y < 0 ||
+
         head.y >= CONFIG.columns
+
     );
+
 }
 
 
 function isSelfCollision(head, willEat) {
 
-    // When not eating, the tail moves away during this tick.
+    // If the snake is not eating, its tail will move.
+    // Therefore, we exclude the tail from collision checks.
+
     const body = willEat
         ? snake
         : snake.slice(0, -1);
 
-    return body.some(
-        segment =>
+    return body.some(segment => {
+
+        return (
             segment.x === head.x &&
             segment.y === head.y
-    );
+        );
+
+    });
+
 }
 
 
-/* =========================
-   10. MAIN GAME LOGIC
-========================= */
+/* =================================
+   13. MAIN GAME LOOP
+================================= */
 
 function updateGame() {
 
@@ -313,18 +455,26 @@ function updateGame() {
 
     const newHead = getNextHead();
 
-    const willEat =
-        newHead.x === food.x &&
-        newHead.y === food.y;
+    const willEat = (
 
-    // Check collisions.
+        newHead.x === food.x &&
+
+        newHead.y === food.y
+
+    );
+
+    // Check collisions before moving.
 
     if (
+
         isWallCollision(newHead) ||
+
         isSelfCollision(newHead, willEat)
+
     ) {
 
         endGame();
+
         return;
     }
 
@@ -342,85 +492,26 @@ function updateGame() {
 
         generateFood();
 
-        // The snake keeps its old tail and grows.
-        if (!isRunning) {
-            return;
-        }
+        // The snake keeps its tail and grows.
+
+        if (!isRunning) return;
 
     } else {
 
-        // Remove tail to maintain snake length.
+        // Remove tail for normal movement.
+
         snake.pop();
+
     }
 
     render();
+
 }
 
 
-/* =========================
-   11. SCORE MANAGEMENT
-========================= */
-
-function updateScore() {
-
-    scoreElement.textContent = score;
-}
-
-
-function updateHighScore() {
-
-    if (score > highScore) {
-
-        highScore = score;
-
-        saveHighScore();
-    }
-
-    highScoreElement.textContent = highScore;
-}
-
-
-/* =========================
-   12. TIMER MANAGEMENT
-========================= */
-
-function formatTime(seconds) {
-
-    const minutes = Math.floor(seconds / 60);
-
-    const remainingSeconds = seconds % 60;
-
-    return (
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(remainingSeconds).padStart(2, "0")
-    );
-}
-
-
-function updateTimer() {
-
-    const currentTime = isRunning
-        ? Math.floor((Date.now() - startTime) / 1000)
-        : elapsedSeconds;
-
-    elapsedSeconds = currentTime;
-
-    timeElement.textContent = formatTime(elapsedSeconds);
-}
-
-
-function startTimer() {
-
-    startTime = Date.now();
-
-    timerInterval = setInterval(updateTimer, 250);
-}
-
-
-/* =========================
-   13. START GAME
-========================= */
+/* =================================
+   14. START GAME
+================================= */
 
 function startGame() {
 
@@ -433,19 +524,29 @@ function startGame() {
     startTimer();
 
     gameInterval = setInterval(
+
         updateGame,
-        CONFIG.speed
+
+        currentSpeed
+
     );
+
 }
 
 
-/* =========================
-   14. GAME OVER
-========================= */
+/* =================================
+   15. END GAME
+================================= */
 
-function endGame() {
+function endGame(message = "Game Over!") {
 
     if (!isRunning) return;
+
+    // Calculate final time.
+
+    elapsedSeconds = Math.floor(
+        (Date.now() - startTime) / 1000
+    );
 
     isRunning = false;
 
@@ -458,45 +559,58 @@ function endGame() {
     updateTimer();
 
     finalScoreElement.textContent = score;
+
     finalTimeElement.textContent = formatTime(elapsedSeconds);
 
     updateHighScore();
 
+    gameOverTitle.textContent = message;
+
     overlay.hidden = false;
 
     startScreen.hidden = true;
+
     gameOverScreen.hidden = false;
+
 }
 
 
 function winGame() {
 
-    endGame();
+    endGame("You Win!");
 
-    gameOverScreen.querySelector("h2").textContent =
-        "You Win!";
 }
 
 
-/* =========================
-   15. KEYBOARD CONTROLS
-========================= */
+/* =================================
+   16. KEYBOARD CONTROLS
+================================= */
 
 const oppositeDirections = {
+
     up: "down",
+
     down: "up",
+
     left: "right",
+
     right: "left"
+
 };
 
 
 document.addEventListener("keydown", (event) => {
 
     const keyMap = {
+
         ArrowUp: "up",
+
         ArrowDown: "down",
+
         ArrowLeft: "left",
+
         ArrowRight: "right"
+
     };
 
     const newDirection = keyMap[event.key];
@@ -505,29 +619,65 @@ document.addEventListener("keydown", (event) => {
 
     event.preventDefault();
 
-    // Prevent the snake from reversing direction.
+    // Prevent reversing direction.
+
     if (
-        newDirection === oppositeDirections[direction]
+        newDirection === oppositeDirections[nextDirection]
     ) {
+
         return;
+
     }
 
     nextDirection = newDirection;
+
 });
 
 
-/* =========================
-   16. BUTTON EVENTS
-========================= */
+/* =================================
+   17. SPEED CONTROLLER
+================================= */
+
+function changeSpeed() {
+
+    currentSpeed = CONFIG.speeds[speedSelector.value];
+
+    // Update running game immediately.
+
+    if (isRunning) {
+
+        clearInterval(gameInterval);
+
+        gameInterval = setInterval(
+
+            updateGame,
+
+            currentSpeed
+
+        );
+
+    }
+
+}
+
+
+speedSelector.addEventListener("change", changeSpeed);
+
+
+/* =================================
+   18. BUTTON EVENTS
+================================= */
 
 startButton.addEventListener("click", () => {
 
     resetGame();
 
-    startScreen.hidden = false;
+    startScreen.hidden = true;
+
     gameOverScreen.hidden = true;
 
     startGame();
+
 });
 
 
@@ -536,15 +686,17 @@ restartButton.addEventListener("click", () => {
     resetGame();
 
     startScreen.hidden = true;
+
     gameOverScreen.hidden = true;
 
     startGame();
+
 });
 
 
-/* =========================
-   17. APPLICATION START
-========================= */
+/* =================================
+   19. INITIALIZE APPLICATION
+================================= */
 
 function initializeGame() {
 
@@ -552,10 +704,15 @@ function initializeGame() {
 
     resetGame();
 
+    highScoreElement.textContent = highScore;
+
     overlay.hidden = false;
 
     startScreen.hidden = false;
+
     gameOverScreen.hidden = true;
+
 }
+
 
 initializeGame();
